@@ -1,0 +1,26 @@
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: rq-1
+  namespace: madhav1
+spec:
+  hard:
+    pods: "5"    # This means that only 5 pods can be created in the madhav1 namespace.
+    requests.cpu: "2"
+    requests.memory: "4Gi"
+    limits.cpu: "4"
+    limits.memory: "8Gi"
+---
+
+# kubectl create -f resourceQuota.yml
+# kubectl apply -f resourceQuota.yml
+# kubectl get resourcequota
+# kubectl get quota
+# kubectl get quota -o wide
+# kubectl describe quota rq-1
+# kubectl delete quota rq-1
+# kubectl delete quota --all
+
+# kubectl get quota -n madhav1
+# kubectl get quota --all-namespaces

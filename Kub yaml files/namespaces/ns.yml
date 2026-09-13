@@ -1,0 +1,19 @@
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: madhav1
+---
+
+# kubectl create -f ns.yml
+# kubectl apply -f ns.yml
+# kubectl get namespace
+# kubectl get ns
+# kubectl get ns -o wide
+# kubectl describe ns madhav1
+# kubectl delete ns madhav1
+# kubectl delete ns --all
+
+# kubectl get pods -n madhav1
+# kubectl get all -n madhav1
+# kubectl delete all -n madhav1

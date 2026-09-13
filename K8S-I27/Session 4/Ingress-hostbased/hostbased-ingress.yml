@@ -1,0 +1,45 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myingress
+  namespace: usaa
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+spec:
+  defaultBackend: #/
+    service:
+      name: greensvc
+      port:
+        number: 80
+  rules:
+    - host: blue.dmracademy.com
+      http:
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: bluesvc
+                port:
+                  number: 80
+    - host: orange.dmracademy.com
+      http:
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: orangesvc
+                port:
+                  number: 80
+    - host: green.dmracademy.com
+      http:
+        paths:
+          - pathType: Prefix
+            path: "/"
+            backend:
+              service:
+                name: greensvc
+                port:
+                  number: 80

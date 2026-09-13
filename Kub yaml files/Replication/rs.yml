@@ -1,0 +1,34 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: rs-1
+  namespace: madhav1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+---
+
+# kubectl create -f rs.yml
+# kubectl apply -f rs.yml
+# kubectl get replicaset
+# kubectl get rs 
+# kubectl get rs -o wide
+# kubectl describe rs rs-1
+# kubectl delete rs rs-1
+# kubectl delete rs --all
+# kubectl scale rs rs-1 --replicas=5
+
+# kubectl get pods -l app=swiggy

@@ -1,0 +1,31 @@
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: ds-1
+  namespace: madhav1
+spec:
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+---
+
+# kubectl create -f ds.yml
+# kubectl apply -f ds.yml
+# kubectl get daemonset
+# kubectl get ds
+# kubectl get ds -o wide
+# kubectl describe ds ds-1
+# kubectl delete ds ds-1
+# kubectl delete ds --all
+# kubectl set image ds ds-1 ctn1=nginx:1.16

@@ -1,0 +1,52 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dp-1
+  namespace: madhav1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: vol1
+              mountPath: "/temp/data"  
+          env:
+            - name: ENV1
+              valueFrom:
+                configMapKeyRef:
+                  name: cm-1
+                  key: Database-URL
+            - name: ENV2
+              valueFrom:
+                secretKeyRef:
+                  name: secret-1
+                  key: Password
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+
+      volumes:
+        - name: vol1
+          persistentvolumeclaim:
+            claimName: pvc-1
+---
+
+
+#kubectl create -f fulldeployfile.yml
+#kubectl apply -f fulldeployfile.yml

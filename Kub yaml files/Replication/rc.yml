@@ -1,0 +1,38 @@
+---
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: rc-1
+  namespace: madhav1
+spec:
+  replicas: 3
+  selector:
+    app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+---
+
+# kubectl create -f rc.yml
+# kubectl apply -f rc.yml
+# kubectl get replicationcontroller
+# kubectl get rc 
+# kubectl get rc -o wide
+# kubectl describe rc rc-1
+# kubectl delete rc rc-1
+# kubectl delete rc -- all
+# kubectl scale rc rc-1 --replicas=5
+
+
+# kubectl get pods -l app=swiggy
+# kubectl get pods -l app=swiggy -o wide
+# kubectl get pods -l app=swiggy -o wide --namespace=madhav1 or --namespace=default
+# kubectl get pods -n madhav1 -l app=swiggy -o wide
+# kubectl delete pods -n madhav1 -l app=swiggy

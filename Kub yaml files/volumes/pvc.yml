@@ -1,0 +1,26 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pvc-1
+  labels:
+    app: swiggy
+  namespace: default
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi---
+
+# kubectl create -f pvc.yml
+# kubectl apply -f pvc.yml
+# kubectl get persistentvolumeclaim
+# kubectl get pvc
+# kubectl get pvc -o wide
+# kubectl describe pvc pvc-1
+# kubectl delete pvc pvc-1
+# kubectl delete pvc --all
+
+# kubectl get pvc -l app=swiggy
+# kubectl get pvc --all-namespaces  

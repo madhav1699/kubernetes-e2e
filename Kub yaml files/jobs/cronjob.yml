@@ -1,0 +1,41 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cronjob-1
+  namespace: madhav1
+spec:
+  schedule: "0 */1 * * *"  # Run every hour
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: ctn1
+              image: busybox
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  echo "Hello World"
+                  touch /tmp/cronjob-1.txt
+                  mkdir -p /tmp/cronjob-1
+                  sleep 30
+          restartPolicy: Never
+---
+
+# kubectl create -f cronjob.yml
+# kubectl apply -f cronjob.yml
+# kubectl get cronjob
+# kubectl get cj
+# kubectl get cj -o wide
+# kubectl describe cj cronjob-1
+# kubectl delete cj cronjob-1
+# kubectl delete cj --all
+
+# kubectl get jobs
+# kubectl get jobs -o wide
+# kubectl describe job <job-name>
+# kubectl delete job <job-name>
+
+# kubectl get pods -l job-name=<job-name>
+# kubectl logs <pod-name>

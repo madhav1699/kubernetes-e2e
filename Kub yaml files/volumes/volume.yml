@@ -1,0 +1,32 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dp-1
+  namespace: madhav1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: vol1
+              mountPath: "/temp/data"  
+      volumes:
+        - name: vol1
+          persistentvolumeclaim:
+            claimName: pvc-1
+---
+
+# kubectl create -f volume.yml
+# kubectl apply -f volume.yml

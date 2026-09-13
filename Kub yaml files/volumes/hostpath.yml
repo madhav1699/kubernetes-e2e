@@ -1,0 +1,40 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dp-1
+  namespace: madhav1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: vol1
+              mountPath: "/temp/data"  
+      volumes:
+        - name: vol1
+          hostPath: 
+            path: "/tmp/hostdata"
+---
+
+# kubectl create -f hostpath.yml
+# kubectl apply -f hostpath.yml
+
+# hostPath volumes are used to mount a file or directory from the host node's filesystem 
+# into a Pod. This can be useful for sharing data between the host and the container, 
+# or for accessing files on the host that are not available in the container. 
+# However, using hostPath volumes can be risky as it can lead to security issues if not used
+# carefully, since it allows containers to access and modify files on the host system.
+
+# if pod deleted, data will be there in host and if we create new pod with same hostpath volume, it will have the data which is there in host.

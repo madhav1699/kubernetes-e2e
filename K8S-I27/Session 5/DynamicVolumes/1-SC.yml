@@ -1,0 +1,21 @@
+# storage class for fast storage
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: fastersc1
+provisioner: pd.csi.storage.gke.io
+parameters:
+  type: pd-ssd
+volumeBindingMode: WaitForFirstConsumer # or Immediate
+allowVolumeExpansion: true  # This allows the PVC to be expanded after creation. The default is false.
+reclaimPolicy: Delete # or Retain or Recycle
+
+# Retain:  Keeps all data
+The PV will not be deleted when the PVC is deleted. The PV will be retained and can be reused by another PVC.
+
+# Delete: Deletes all data and storage disk aswell
+The PV will be deleted when the PVC is deleted. The PV and all data will be deleted
+
+# Recycle: Deletes all data in the disk and creates a new PV
+The PV will be deleted when the PVC is deleted. The PV and all data will be deleted
+

@@ -1,0 +1,31 @@
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-1
+  labels:
+    app: swiggy
+  namespace: default
+spec:
+  capacity:
+    storage: 3Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Recycle
+  awsElasticBlockStore:
+    volumeID: vol-0c1a2b3c4d5e6f7g8
+    fsType: ext4
+---
+
+# kubectl create -f pv.yml
+# kubectl apply -f pv.yml
+# kubectl get persistentvolume
+# kubectl get pv
+# kubectl get pv -o wide
+# kubectl describe pv pv-1
+# kubectl delete pv pv-1
+# kubectl delete pv --all
+
+# kubectl get pv -l app=swiggy
+# kubectl get pv --all-namespaces
+  

@@ -1,0 +1,15 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-1
+  labels:
+    app: swiggy
+  namespace: default
+spec:
+  containers:
+    - name: ctn1
+      image: nginx:latest
+      ports:
+        - containerPort: 80
+---

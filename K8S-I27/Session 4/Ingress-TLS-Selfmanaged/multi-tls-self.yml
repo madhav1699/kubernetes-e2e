@@ -1,0 +1,77 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tls-ingress
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+
+spec:
+  tls:
+    # Production TLS
+    - hosts:
+        - prod.dmracademy.com
+      secretName: prod-tls-secret
+
+    # Test TLS
+    - hosts:
+        - test.dmracademy.com
+      secretName: test-tls-secret
+
+    # Development TLS
+    - hosts:
+        - dev.dmracademy.com
+      secretName: dev-tls-secret
+
+  rules:
+
+    # PROD
+    - host: prod.dmracademy.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: blue-service
+                port:
+                  number: 80
+
+    # TEST
+    - host: test.dmracademy.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: test-service
+                port:
+                  number: 80
+
+    # DEV
+    - host: dev.dmracademy.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dev-service
+                port:
+                  number: 80
+
+            
+# Create the 3 TLS secrets
+
+# You create the secrets separately with kubectl:
+
+# kubectl create secret tls prod-tls-secret \
+#   --cert=prod.dmracademy.com.crt \
+#   --key=prod.dmracademy.com.key
+# kubectl create secret tls test-tls-secret \
+#   --cert=test.dmracademy.com.crt \
+#   --key=test.dmracademy.com.key
+# kubectl create secret tls dev-tls-secret \
+#   --cert=dev.dmracademy.com.crt \
+#   --key=dev.dmracademy.com.key

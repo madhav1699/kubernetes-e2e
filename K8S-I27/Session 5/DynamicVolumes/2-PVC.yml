@@ -1,0 +1,28 @@
+# creating a persistent volume claim with standard storage class
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: standardpvc1
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: standard
+  
+
+# creating a persistent volume claim with fast storage class
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: fastpvc1
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: fastersc1
+
+# This will automatically create a PersistentVolume for the above PersistentVolumeClaim. The PV will be created with the fastersc1 storage class and will be backed by a GCP SSD persistent disk.

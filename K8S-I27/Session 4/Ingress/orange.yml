@@ -1,0 +1,44 @@
+# Deployment file for orange application
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orange-deployment
+  namespace: usaa
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: orange-app
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  template:
+    metadata:
+      labels:
+        app: orange-app
+    spec:
+      containers:
+        - name: orange-container
+          image: devopswithcloudhub/nginx:orange
+          ports:
+            - containerPort: 80
+
+# Service file for orange application
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orange-service
+  namespace: usaa 
+spec:
+  type: ClusterIP
+  selector:
+    app: orange-app
+  ports:
+    - protocol: TCP
+      port: 80           # service port defined in service file
+      targetPort: 80     # container port defined in deployment file

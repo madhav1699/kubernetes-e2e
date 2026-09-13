@@ -1,0 +1,52 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dp-1
+  namespace: madhav1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn1
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: vol1
+              mountPath: "/temp/data"
+      volumes:
+        - name: vol1
+          emptyDir: {}
+---
+
+# if pod is deleted, data will be deleted in emptyDir volume and if we create new pod with same emptyDir volume, it will not have the data which is there in old pod. because emptyDir volume is temporary storage which is created when pod is assigned to a node and it exists as long as the pod is running on that node. Once the pod is deleted, the data in the emptyDir volume is also deleted.
+
+
+# kubectl create -f epmtydir.yml
+# kubectl apply -f epmtydir.yml
+# kubectl get deployment
+# kubectl get deploy 
+# kubectl get deploy -o wide
+# kubectl describe deploy dp-1
+# kubectl delete deploy dp-1
+# kubectl delete deploy --all
+# kubectl scale deploy dp-1 --replicas=5
+
+# kubectl set image deploy dp-1 ctn1=nginx:1.16
+# kubectl rollout undo deploy dp-1
+# kubectl rollout history deploy dp-1
+# kubectl rollout status deploy dp-1
+
+# kubectl get pods -l app=swiggy
+# kubectl get pods -l app=swiggy -o wide
+# kubectl get pods -l app=swiggy -o wide --namespace=madhav1 or --namespace=default
+# kubectl get pods -n madhav1 -l app=swiggy -o wide
+# kubectl delete pods -n madhav1 -l app=swiggy

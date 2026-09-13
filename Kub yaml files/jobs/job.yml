@@ -1,0 +1,36 @@
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-1
+  namespace: madhav1
+spec:
+  template:
+    metadata:
+      name: job-1
+    spec:
+      containers:
+        - name: ctn1
+          image: busybox
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Hello World"
+              touch /tmp/job-1.txt
+              mkdir -p /tmp/job-1
+      restartPolicy: Never
+---
+
+# kubectl create -f job.yml
+# kubectl apply -f job.yml
+# kubectl get job
+# kubectl get jobs
+# kubectl get jobs -o wide
+# kubectl describe job job-1
+# kubectl delete job job-1
+# kubectl delete jobs --all
+
+# kubectl get pods -l job-name=job-1
+# kubectl get pods -l job-name=job-1 -o wide
+# kubectl logs <pod-name>
+# kubectl delete pod <pod-name>
