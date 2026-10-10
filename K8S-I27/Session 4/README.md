@@ -17,8 +17,7 @@ gcloud container clusters create my-cluster \
 
 
 # 2. Get credentials for the cluster
-gcloud container clusters get-credentials my-cluster \
-  --zone us-central1-a
+gcloud container clusters get-credentials my-cluster  --zone us-central1-a
 
 
 # 3. Verify the cluster

@@ -1,0 +1,37 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orangedeploy
+  namespace: madhav
+  annotations:
+    kubernetes.io/change-cause: "initial orange deploy"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      env: dev
+      app: orangeapp
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  revisionHistoryLimit: 4
+  template:
+    metadata:
+      labels:
+        env: dev
+        app: orangeapp
+    spec:
+      containers:
+        - name: orangectn
+          image: devopswithcloudhub/nginx:orange
+          ports:
+            - containerPort: 80
+
+# volumes
+# secrets
+# Liveness probe and readiness prove
+# resources and requests
+    

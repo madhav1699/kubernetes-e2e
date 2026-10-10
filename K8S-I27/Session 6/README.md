@@ -3,7 +3,8 @@
     # Liveness Probe and Readiness Probes
     # Resources and Resource Quota
     # Pod QoS class
-    # Freelens Tool
+    # Freelens Tool, Gcloud SDK, Kubectl Setup
+    # CloudSQL DB setup
     # Delployment file for Authentication microservice
          includes---volumes, configmaps & secrets, probes, resources
 

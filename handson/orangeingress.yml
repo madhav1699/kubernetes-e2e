@@ -1,0 +1,20 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: orangeingress
+  namespace: madhav
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+spec:
+  ingressClassName: "gce"
+  rules:
+    - http:
+        paths:
+          - pathType: Prefix
+            path: "/orange"
+            backend:
+              service:
+                name: orangesvc
+                port:
+                  number: 80
