@@ -18,7 +18,7 @@ spec:
       terminationGracePeriodSeconds: 30
       containers:
         - name: authctn
-          image: devopswithcloudhuv/i27helpdesk-auth:v1
+          image: devopswithcloudhub/i27helpdesk-auth:v1
           ports:
             - containerPort: 8081
           env:

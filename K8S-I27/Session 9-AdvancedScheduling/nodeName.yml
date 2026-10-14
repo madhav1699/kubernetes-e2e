@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-node-name
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-node-name
+  template:
+    metadata:
+      labels:
+        app: nginx-node-name
+    spec:
+      nodeName: worker-1
+      containers:
+        - name: nginx
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
