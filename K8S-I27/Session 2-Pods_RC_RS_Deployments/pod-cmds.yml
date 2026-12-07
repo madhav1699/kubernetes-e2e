@@ -1,0 +1,51 @@
+# Pod Creation
+    Imperative way
+    Declarative way
+
+# Imperative way
+  kubectl run pod1 --image=nginx --labels="app=swiggy, env=test"
+
+# Listing Pod commands
+  kubectl get pods
+  kubectl get pod
+  kubectl get po
+  kubectl get pods -l env=test
+  kubectl get pods -l env!=test
+  kubectl get pods -l "env in (test,dev)"
+
+  kubectl delete pods --all
+  kubectl delete pod pod1
+  kubectl delete pods -n usaa
+
+  kubectl describe pods
+  kubectl describe pod pod1
+  kubectl logs pod1
+  kubectl logs pod1 -c ctn1
+
+  kubectl exec -it pod1 -- /bin/bash or
+  kubectl exec -it pod1 -c ctn1 -- /bin/sh
+
+  kubectl label pod pod1 env=dev
+  kubectl label pod pod1 env=test --overwrite
+  kubectl label pod pod1 env-
+
+# Declarative way:
+
+  kubectl create -f pod.yml
+  kubectl apply -f pod.yml
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod1
+  namespace: usaa
+  labels:
+    app: swiggy
+spec:
+  containers:
+    - name: ctn1
+      image: nginx
+      ports:
+        - containerPort: 80
+

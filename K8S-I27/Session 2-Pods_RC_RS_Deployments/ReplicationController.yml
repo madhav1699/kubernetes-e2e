@@ -1,0 +1,42 @@
+# ReplicationController manifest
+---
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: myrc
+  namespace: hcl
+  labels:
+    app: swiggy
+spec:
+  replicas: 3
+  selector:
+    app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn
+          image: nginx
+          ports:
+            - name: http
+              containerPort: 80
+
+# Commands
+# Create the namespace first if it does not already exist:
+# kubectl create namespace hcl
+
+# kubectl create -f "ReplicationController.yml"
+# kubectl apply -f "ReplicationController.yml"
+# kubectl get replicationcontrollers
+# kubectl get rc myrc
+# kubectl describe rc myrc
+# kubectl get pods -l app=swiggy
+# kubectl scale rc myrc --replicas=5
+# kubectl get pods -l app=swiggy --watch
+# kubectl edit rc myrc
+# kubectl delete rc myrc
+
+# kubectl logs pod/<pod-name>
+# kubectl exec -it pod/<pod-name> -- /bin/bash

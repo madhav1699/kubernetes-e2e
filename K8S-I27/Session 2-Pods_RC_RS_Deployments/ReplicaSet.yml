@@ -1,0 +1,43 @@
+# ReplicaSet manifest
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: myrs
+  namespace: hcl
+  labels:
+    app: swiggy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn
+          image: nginx
+          ports:
+            - name: http
+              containerPort: 80
+
+# Commands
+# Create the namespace first if it does not already exist:
+# kubectl create namespace hcl
+
+# kubectl create -f "ReplicaSet.yml"
+# kubectl apply -f "ReplicaSet.yml"
+# kubectl get replicasets
+# kubectl get rs myrs
+# kubectl describe rs myrs
+# kubectl get pods -l app=swiggy
+# kubectl scale rs myrs --replicas=5
+# kubectl get pods -l app=swiggy --watch
+# kubectl edit rs myrs
+# kubectl delete rs myrs
+
+# kubectl logs pod/<pod-name>
+# kubectl exec -it pod/<pod-name> -- /bin/bash

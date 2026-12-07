@@ -1,0 +1,39 @@
+# Namespace manifest
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hcl
+
+# Create and manage the namespace
+# kubectl create namespace hcl
+# kubectl apply -f "Namespace.yml"
+# kubectl get namespaces
+# kubectl get ns hcl
+# kubectl describe ns hcl
+# kubectl delete -f "Namespace.yml"
+# kubectl delete namespace hcl
+
+# Switch the namespace for the current context
+# kubectl config set-context --current --namespace=hcl
+# kubectl config view --minify --output 'jsonpath={..namespace}'
+# kubectl config view --minify
+
+# Work in the hcl namespace
+# kubectl get pods
+# kubectl get services
+# kubectl get deployments
+# kubectl get all
+
+# Work in a namespace without changing the current context
+# kubectl get pods -n hcl
+# kubectl get all -n hcl
+# kubectl run nginx-pod --image=nginx -n hcl
+
+# List namespaces and pods in every namespace
+# kubectl get ns
+# kubectl get pods --all-namespaces
+# kubectl get all --all-namespaces
+
+# Switch back to the default namespace
+# kubectl config set-context --current --namespace=default

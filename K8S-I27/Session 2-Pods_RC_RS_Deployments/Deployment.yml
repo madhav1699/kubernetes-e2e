@@ -1,0 +1,51 @@
+# Deployment manifest
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeploy
+  namespace: hcl
+  labels:
+    app: swiggy
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: swiggy
+  template:
+    metadata:
+      labels:
+        app: swiggy
+    spec:
+      containers:
+        - name: ctn
+          image: nginx
+          ports:
+            - name: http
+              containerPort: 80
+
+# Commands
+# Create the namespace first if it does not already exist:
+# kubectl create namespace hcl
+
+# kubectl create -f "Deployment.yml"
+# kubectl apply -f "Deployment.yml"
+# kubectl get deployments
+# kubectl get deploy mydeploy
+# kubectl describe deploy mydeploy
+# kubectl edit deploy mydeploy
+# kubectl delete deploy mydeploy
+# kubectl scale deploy mydeploy --replicas=5
+
+# kubectl rollout status deploy/mydeploy
+# kubectl rollout history deploy/mydeploy
+# kubectl set image deploy/mydeploy ctn=nginx:1.27
+# kubectl rollout undo deploy/mydeploy
+# kubectl rolllout undo deploy mydeploy --to-revision=1
+# kubectl restart deploy mydeploy
+# kubectl pause deploy mydeploy
+# kubectl resume deploy mydeploy
+
+# kubectl get pods -l app=swiggy --watch
+# kubectl logs pod/<pod-name>
+# kubectl exec -it pod/<pod-name> -- /bin/bash
