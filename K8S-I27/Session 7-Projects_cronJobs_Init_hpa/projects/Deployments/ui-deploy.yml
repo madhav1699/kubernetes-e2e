@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: i27-ui-deploy
+  namespace: hcl
+  labels:
+    app: i27-ui
+spec:
+  replicas: 3
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app: i27-ui
+  template:
+    metadata:
+      labels:
+        app: i27-ui
+    spec:
+      containers:
+        - name: i27-uictn
+          image: devopswithcloudhub/i27helpdesk-ui:v1
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: uisecret
+          livenessProbe:
+            httpGet:
+              path: /healthyz
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 20

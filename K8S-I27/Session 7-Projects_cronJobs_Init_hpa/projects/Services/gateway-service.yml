@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: i27-gateway-service
+  namespace: hcl
+spec:
+  type: ClusterIP
+  selector:
+    app: i27-gateway
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8080

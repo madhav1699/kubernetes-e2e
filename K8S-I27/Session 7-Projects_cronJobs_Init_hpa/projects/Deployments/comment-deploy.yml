@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: i27-comment-deploy
+  namespace: hcl
+  labels:
+    app: i27-comment
+spec:
+  replicas: 3
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app: i27-comment
+  template:
+    metadata:
+      labels:
+        app: i27-comment
+    spec:
+      containers:
+        - name: i27-commentctn
+          image: devopswithcloudhub/i27helpdesk-comment:v1
+          ports:
+            - containerPort: 8003
+          envFrom:
+            - secretRef:
+                name: commentsecret
+          livenessProbe:
+            httpGet:
+              path: /healthyz
+              port: 8003
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8003
+            initialDelaySeconds: 20
+            periodSeconds: 20

@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: i27-gateway-deploy
+  namespace: hcl
+  labels:
+    app: i27-gateway
+spec:
+  replicas: 3
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app: i27-gateway
+  template:
+    metadata:
+      labels:
+        app: i27-gateway
+    spec:
+      containers:
+        - name: i27-gatewayctn
+          image: devopswithcloudhub/i27helpdesk-gateway:v1
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: gatewaysecret
+          livenessProbe:
+            httpGet:
+              path: /healthyz
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 20

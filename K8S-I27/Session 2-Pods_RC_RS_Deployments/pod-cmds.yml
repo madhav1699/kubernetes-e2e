@@ -9,9 +9,13 @@
   kubectl get pods
   kubectl get pod
   kubectl get po
+  kubectl get pods -o wide
+  kubectl get pods -o yaml
+  kubectl get pods -o json
   kubectl get pods -l env=test
   kubectl get pods -l env!=test
   kubectl get pods -l "env in (test,dev)"
+  kubectl get pods --show-labels
 
   kubectl delete pods --all
   kubectl delete pod pod1
@@ -22,7 +26,7 @@
   kubectl logs pod1
   kubectl logs pod1 -c ctn1
 
-  kubectl exec -it pod1 -- /bin/bash or
+  kubectl exec -it pod1 -- /bin/bash or kubectl exec -it pod1 -- bash
   kubectl exec -it pod1 -c ctn1 -- /bin/sh
 
   kubectl label pod pod1 env=dev

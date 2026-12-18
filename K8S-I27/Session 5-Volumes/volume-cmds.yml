@@ -1,0 +1,32 @@
+# Run these commands from the Session 5-Volumes folder.
+# For each resource, use either create (first time) or apply (create/update).
+
+# StorageClass commands (dynamic storage example)
+kubectl create -f .\DynamicVolumes\1-SC.yml
+kubectl apply -f .\DynamicVolumes\1-SC.yml
+kubectl get storageclass
+kubectl get sc
+kubectl get sc fastersc1
+kubectl describe sc fastersc1
+kubectl get sc fastersc1 -o yaml
+
+# Static PersistentVolume commands (separate from the dynamic StorageClass above)
+kubectl create -f .\StaticVolumes\PV.yml
+kubectl apply -f .\StaticVolumes\PV.yml
+kubectl get pv
+kubectl get pv mypv
+kubectl get pv mypv -o yaml
+kubectl describe pv mypv
+
+# Static PersistentVolumeClaim commands
+kubectl create -f .\StaticVolumes\PVC.yml
+kubectl apply -f .\StaticVolumes\PVC.yml
+kubectl get pvc -A
+kubectl get pvc mypvc
+kubectl get pvc mypvc -o yaml
+kubectl describe pvc mypvc
+
+# Delete only when no longer in use (PVC, then PV, then StorageClass)
+kubectl delete pvc mypvc
+kubectl delete pv mypv
+kubectl delete sc fastersc1

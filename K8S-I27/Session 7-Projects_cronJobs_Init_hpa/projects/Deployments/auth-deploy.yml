@@ -1,0 +1,116 @@
+
+# Topics Covered:
+# - Namespace, Deployment, labels, and selectors
+# - Containers and ports
+# - Volumes and PersistentVolumeClaims
+# - ConfigMaps and Secrets
+# - Liveness and readiness probes
+# - Resource requests and limits
+# - Node affinity, pod affinity, and pod anti-affinity
+# - Tolerations
+# - Rolling updates
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: i27-auth-deploy
+  namespace: hcl
+  labels:
+    app: i27-auth
+spec:
+  replicas: 3
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+  selector:
+    matchLabels:
+      app: i27-auth
+  template:
+    metadata:
+      labels:
+        app: i27-auth
+    spec:
+      containers:
+        - name: i27-authctn
+          image: devopswithcloudhub/i27-helpdesk:v1
+          ports:
+            - containerPort: 8081
+          # volumeMounts:
+          #   - name: authvolume
+          #     mountPath: "/data/volumes"
+          # # kubectl create cm mycm --from-literal=DatabaseName=ECIF
+          # env:  
+          #   - name: authcm
+          #     valueFrom:
+          #       configMapKeyRef:
+          #         name: mycm
+          #         key: DatabaseName
+          # kubectl create secret generic authsecret --from-env-file=env.dev
+          envFrom:
+            - secretRef:
+                name: authsecret
+          livenessProbe:
+            httpGet:
+              path: /healthyz
+              port: 8081
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8081
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          # resources:
+          #   requests:
+          #     cpu: "100m"
+          #     memory: "100Mi"
+          #   limits:
+          #     cpu: "200m"
+          #     memory: "200Mi"
+      # volumes:
+      #   - name: authvolume
+      #     persistentVolumeClaim:
+      #       claimName: mypvc
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #         - matchExpressions:
+      #             - key: diskType
+      #               operator: In
+      #               values:
+      #                 - ssd
+      #                 - thin
+      #     preferredDuringSchedulingIgnoredDuringExecution:
+      #       - weight: 70
+      #         preference:
+      #           matchExpressions:
+      #             - key: topology.kubernetes.io/zone
+      #               operator: In
+      #               values:
+      #                 - east
+      #   podAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       - labelSelector:
+      #           matchLabels:  
+      #             app: backend
+      #         topologyKey: topology.kubernetes.io/zone
+      #   podAntiAffinity:
+      #     preferredDuringSchedulingIgnoredDuringExecution:
+      #       - weight: 100
+      #         podAffinityTerm:
+      #           labelSelector:
+      #             matchLabels:
+      #               app: i27-auth
+      #           topologyKey: kubernetes.io/hostname
+      # tolerations:
+      #   - key: color
+      #     operator: Equal
+      #     value: blue
+      #     effect: NoSchedule
+

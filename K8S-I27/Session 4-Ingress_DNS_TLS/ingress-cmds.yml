@@ -1,0 +1,32 @@
+# Run these commands from the Session 4-Ingress_DNS_TLS folder.
+
+# List Ingress resources
+kubectl get ingress
+kubectl get ingress -n usaa
+kubectl get ingress -A -o wide
+kubectl get ingress -n usaa --watch
+
+# Inspect Ingress resources and their backend Services
+kubectl describe ingress ingress-basic -n usaa
+kubectl describe ingress myingress -n usaa
+kubectl get services -n usaa
+kubectl get endpoints -n usaa
+
+# Validate and apply the example Ingress manifests
+kubectl apply --dry-run=client -f .\Ingress\basic-ingress.yml
+kubectl apply -f .\Ingress\basic-ingress.yml
+kubectl apply -f .\Ingress-hostbased\hostbased-ingress.yml
+kubectl apply -f .\Ingress-contextbased\contextbased-ingress.yml
+
+# Check Ingress events if the load balancer or routing is not ready
+kubectl get events -n usaa --sort-by=.metadata.creationTimestamp
+
+# TLS: create the secret referenced by ingress-tls-self.yml, then apply it
+kubectl create secret tls prod-tls-secret --cert=.\Ingress-TLS-Selfmanaged\certs\prod.dmracademy.com.crt --key=.\Ingress-TLS-Selfmanaged\certs\prod.dmracademy.com.key
+kubectl apply -f .\Ingress-TLS-Selfmanaged\ingress-tls-self.yml
+kubectl get ingress tls-ingress-selfsigned
+kubectl describe ingress tls-ingress-selfsigned
+kubectl get secret prod-tls-secret
+
+# Remove an applied Ingress manifest when it is no longer needed
+kubectl delete -f .\Ingress\basic-ingress.yml

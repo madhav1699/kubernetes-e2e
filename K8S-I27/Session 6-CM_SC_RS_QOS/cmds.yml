@@ -1,0 +1,270 @@
+Below is a practical Kubernetes troubleshooting and important commands cheat sheet for ConfigMaps, Secrets, and ResourceQuotas, following the same command format you provided.
+1. ConfigMaps – Important Commands
+Create, apply, view, edit and delete
+# Create ConfigMap from YAML
+kubectl create -f cm.yml
+
+# Apply ConfigMap (create or update)
+kubectl apply -f cm.yml
+
+# Create ConfigMap using literals
+kubectl create configmap mycm --from-literal=APP_ENV=dev
+
+# Create ConfigMap from a file
+kubectl create configmap mycm --from-file=application.properties
+
+# Create ConfigMap from a directory
+kubectl create configmap mycm --from-file=./config/
+
+# List all ConfigMaps
+kubectl get configmaps
+kubectl get cm
+
+# Get specific ConfigMap
+kubectl get cm mycm
+
+# Get ConfigMap with YAML output
+kubectl get cm mycm -o yaml
+
+# Get ConfigMap with JSON output
+kubectl get cm mycm -o json
+
+# Describe ConfigMap
+kubectl describe cm mycm
+
+# Edit ConfigMap
+kubectl edit cm mycm
+
+# Delete ConfigMap
+kubectl delete cm mycm
+
+# Delete ConfigMap using YAML
+kubectl delete -f cm.yml
+
+# Get ConfigMaps across all namespaces
+kubectl get cm -A
+
+# Check ConfigMap in a particular namespace
+kubectl get cm mycm -n dev
+
+
+Troubleshooting ConfigMaps
+# Check whether ConfigMap exists
+kubectl get cm mycm
+
+# Check ConfigMap details and events
+kubectl describe cm mycm
+
+# Check ConfigMap data
+kubectl get cm mycm -o yaml
+
+# Check ConfigMap references in a Pod
+kubectl describe pod mypod
+
+# Check Pod logs
+kubectl logs mypod
+
+# Check environment variables inside container
+kubectl exec -it mypod -- env
+
+# Check a specific environment variable
+kubectl exec mypod -- printenv APP_ENV
+
+# Check mounted ConfigMap files
+kubectl exec mypod -- ls -l /etc/config
+
+# Check mounted ConfigMap file content
+kubectl exec mypod -- cat /etc/config/application.properties
+
+# Check Pod events
+kubectl get events --sort-by=.metadata.creationTimestamp
+
+
+Important: If you update a ConfigMap:
+- Environment variables injected using env or envFrom do not automatically update. Restart the Pod.
+- ConfigMap volumes generally update eventually, but applications may need to reload the files.
+- ConfigMaps are namespace-specific.
+2. Secrets – Important Commands
+Create, apply, view, edit and delete
+# Create Secret using YAML
+kubectl create -f secret.yml
+
+# Apply Secret
+kubectl apply -f secret.yml
+
+# Create Secret using literals
+kubectl create secret generic mysecret \
+  --from-literal=username=admin \
+  --from-literal=password=password123
+
+# Create Secret from a file
+kubectl create secret generic mysecret \
+  --from-file=credentials.txt
+
+# Create TLS Secret
+kubectl create secret tls mytls \
+  --cert=tls.crt \
+  --key=tls.key
+
+# Create Docker registry Secret
+kubectl create secret docker-registry myregistry \
+  --docker-server=https://index.docker.io/v1/ \
+  --docker-username=myuser \
+  --docker-password=mypassword \
+  --docker-email=myemail@example.com
+
+# List all Secrets
+kubectl get secrets
+kubectl get secret
+
+# Get specific Secret
+kubectl get secret mysecret
+
+# Get Secret in YAML
+kubectl get secret mysecret -o yaml
+
+# Describe Secret
+kubectl describe secret mysecret
+
+# Edit Secret
+kubectl edit secret mysecret
+
+# Delete Secret
+kubectl delete secret mysecret
+
+# Delete Secret using YAML
+kubectl delete -f secret.yml
+
+# Get Secrets across all namespaces
+kubectl get secrets -A
+
+# Check Secret in a namespace
+kubectl get secret mysecret -n dev
+
+
+Decode Secret values
+# Decode a specific key
+kubectl get secret mysecret \
+  -o jsonpath='{.data.password}' | base64 --decode
+
+# Decode username
+kubectl get secret mysecret \
+  -o jsonpath='{.data.username}' | base64 --decode
+
+# Decode all Secret data
+kubectl get secret mysecret \
+  -o jsonpath='{.data}' | jq
+
+
+Troubleshooting Secrets
+# Check whether Secret exists
+kubectl get secret mysecret
+
+# Describe Secret
+kubectl describe secret mysecret
+
+# Check Secret YAML
+kubectl get secret mysecret -o yaml
+
+# Check Secret references in Pod
+kubectl describe pod mypod
+
+# Check Pod logs
+kubectl logs mypod
+
+# Check environment variables inside container
+kubectl exec -it mypod -- env
+
+# Check a specific environment variable
+kubectl exec mypod -- printenv DB_PASSWORD
+
+# Check mounted Secret files
+kubectl exec mypod -- ls -l /etc/secrets
+
+# Check mounted Secret file content
+kubectl exec mypod -- cat /etc/secrets/password
+
+
+Important:
+- Secret values in YAML are Base64 encoded, NOT encrypted by default.
+- Avoid printing Secret values in terminal logs or sharing them.
+- Use encryption at rest and appropriate RBAC permissions.
+- Secrets are namespace-specific.
+- Environment variables from Secrets do not automatically update in running containers.
+3. ResourceQuota – Important Commands
+ResourceQuota controls how much CPU, memory, Pods, PVCs, Services, and other resources can be consumed within a namespace.
+
+Create, apply, view, edit and delete
+# Create ResourceQuota using YAML
+kubectl create -f quota.yml
+
+# Apply ResourceQuota
+kubectl apply -f quota.yml
+
+# List all ResourceQuotas
+kubectl get resourcequota
+kubectl get quota
+
+# Get specific ResourceQuota
+kubectl get quota myquota
+
+# Describe ResourceQuota
+kubectl describe quota myquota
+
+# Get ResourceQuota in YAML
+kubectl get quota myquota -o yaml
+
+# Edit ResourceQuota
+kubectl edit quota myquota
+
+# Delete ResourceQuota
+kubectl delete quota myquota
+
+# Delete using YAML
+kubectl delete -f quota.yml
+
+# Get ResourceQuotas across all namespaces
+kubectl get quota -A
+
+# Get ResourceQuota in a specific namespace
+kubectl get quota -n dev
+
+# Check namespace
+kubectl get namespaces
+
+
+Troubleshooting ResourceQuota
+# Check quota limits and current usage
+kubectl describe quota myquota
+
+# Check all quotas in namespace
+kubectl get quota -n dev
+
+# Check Pod resource requests and limits
+kubectl describe pod mypod
+
+# Check all Pods in namespace
+kubectl get pods -n dev
+
+# Check resource consumption
+kubectl top pods -n dev
+
+# Check node resource consumption
+kubectl top nodes
+
+# Check namespace events
+kubectl get events -n dev \
+  --sort-by=.metadata.creationTimestamp
+
+# Check why Pod creation is failing
+kubectl describe pod mypod
+
+# Check quota YAML
+kubectl get quota myquota -o yaml
+
+# Check LimitRanges in namespace
+kubectl get limitrange -n dev
+
+# Describe LimitRange
+kubectl describe limitrange -n dev
+
