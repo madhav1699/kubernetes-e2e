@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mynetpol
+  namespace: hcl
+spec:
+  podSelector:
+    matchLabels:
+      app: i27-auth
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: i27-gateway
+      ports:
+        - port: 8081
+          protocol: TCP
+  egress:
+    - ports:
+        - protocol: TCP
+          port: 3306
